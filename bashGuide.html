@@ -1,0 +1,1426 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BASH Operator's Manual — Kayla's MacBook Air</title>
+    <link rel="stylesheet" href="stylesheet.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="mast">
+      <div class="in">
+        <div class="id"><b>BASH</b>Operator's Manual</div>
+        <div class="sp"></div>
+        <button onclick="openFinder()">SEARCH [ / ]</button
+        ><button
+          id="menu"
+          onclick="document.querySelector('.idx').classList.toggle('open')"
+        >
+          INDEX
+        </button>
+      </div>
+      <div class="pbar"><i id="pb"></i></div>
+    </div>
+    <div class="layout">
+      <aside class="idx">
+        <h6>Index of sections</h6>
+        <nav id="idx"></nav>
+        <p class="m" style="font-size: 12px; color: var(--muted)" id="ptxt"></p>
+      </aside>
+      <div class="page">
+        <div class="plate">
+          <div class="doc">
+            <span>DOC. KR-BASH-01 · REV. NOV 2026</span
+            ><span>MACBOOK AIR (M4) · macOS 27.2.1</span>
+          </div>
+          <h1>The Bourne&nbsp;Again <em>Shell</em></h1>
+          <p class="sub">
+            A complete operator's manual for bash on your Mac: daily commands,
+            pipes and redirection, scripting, Git and GitHub, VS Code, and the
+            tools that make it all click.
+          </p>
+          <div class="stamp">Your current<br />default shell</div>
+          <div class="specs">
+            <div><b>Installed</b>bash 3.2.57</div>
+            <div><b>Location</b>/bin/bash</div>
+            <div><b>Your config</b>~/.bash_profile</div>
+            <div><b>Also on hand</b>git · gh · code · brew</div>
+          </div>
+        </div>
+
+        <section id="b-orient" data-t="Orientation">
+          <div class="sec-h">
+            <span class="no">§1</span>
+            <h2>Orientation</h2>
+            <label><input type="checkbox" class="rd" />done</label>
+          </div>
+          <div class="two">
+            <div>
+              <p>
+                <b>bash</b> ("Bourne Again SHell") is the most widely used shell
+                on Earth — it's the default on most Linux servers, in GitHub
+                Actions, in Docker containers, and in nearly every tutorial.
+                Your Mac's account is set to use it, which is why Terminal shows
+                something like <code>MacBook-Air:~ kayla$</code>.
+              </p>
+              <p>
+                Apple ships a very old version (<b>3.2, from 2007</b>) for
+                licensing reasons and nudges everyone toward zsh. You have three
+                good options:
+              </p>
+              <table>
+                <tr>
+                  <th>Option</th>
+                  <th>How</th>
+                  <th>Good if…</th>
+                </tr>
+                <tr>
+                  <td>Keep bash 3.2</td>
+                  <td>nothing to do; silence the warning (below)</td>
+                  <td>you just run basic commands</td>
+                </tr>
+                <tr>
+                  <td>Upgrade to bash 5</td>
+                  <td><code>brew install bash</code> (see §11)</td>
+                  <td>you want modern scripting features</td>
+                </tr>
+                <tr>
+                  <td>Switch to zsh</td>
+                  <td><code>chsh -s /bin/zsh</code></td>
+                  <td>you want the Mac default (see the zsh zine)</td>
+                </tr>
+              </table>
+            </div>
+            <div class="margin">
+              <b>NOTE 1.1</b>Almost every command in this manual works the same
+              in zsh. The differences are in config files, prompts, arrays, and
+              some scripting details — all flagged where they matter.
+            </div>
+          </div>
+          <h3 data-n="1.2">
+            Silence "The default interactive shell is now zsh"
+          </h3>
+          <pre class="code">
+echo 'export BASH_SILENCE_DEPRECATION_WARNING=1' &gt;&gt; ~/.bash_profile
+source ~/.bash_profile</pre
+          >
+          <h3 data-n="1.3">Anatomy of the prompt</h3>
+          <p>
+            <code>MacBook-Air:Documents kayla$</code> = <b>computer name</b> :
+            <b>current folder</b> <b>user</b> <b>$</b>. The
+            <code>$</code> becomes <code>#</code> as root. Everything after it
+            is yours to type. Customize it in §8.
+          </p>
+          <h3 data-n="1.4">How a command is built</h3>
+          <pre class="code">ls     -l -h      ~/Documents/School
+<span class="c">^cmd   ^options   ^argument</span>
+grep   -i "freud" notes.md  &gt; results.txt
+<span class="c">^cmd   ^opt ^pattern ^file  ^redirect output into a file</span></pre>
+          <div class="warn">
+            <b>SAFETY</b><code>rm</code> is permanent. <code>sudo</code> gives
+            full admin power. Never paste commands you don't understand —
+            especially <code>curl … | bash</code> from random websites. Hit
+            <kbd>⌃C</kbd> to abort anything.
+          </div>
+        </section>
+
+        <section id="b-sim" data-t="Practice console">
+          <div class="sec-h">
+            <span class="no">§2</span>
+            <h2>Practice console</h2>
+            <label><input type="checkbox" class="rd" />done</label>
+          </div>
+          <p>
+            A safe, simulated bash with a pretend home folder — lecture notes,
+            an R homework folder, and a Git repo. Use <kbd>Tab</kbd>,
+            <kbd>↑</kbd>, <kbd>⌃C</kbd>, <kbd>⌃L</kbd>, <kbd>⌃U</kbd> like the
+            real thing.
+          </p>
+          <div class="chips" id="tryb"></div>
+          <div class="term" id="term">
+            <div class="bar">
+              <span>TERMINAL — bash 3.2 (simulated)</span><span>80×24</span>
+            </div>
+            <div class="ts-out"></div>
+            <div class="ts-row">
+              <span class="ts-prompt ts-p"></span
+              ><input
+                class="ts-in"
+                aria-label="practice terminal"
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </div>
+          </div>
+          <h3 data-n="2.1">Drills</h3>
+          <ol>
+            <li>
+              <code>cd Documents/School/STAT200</code> →
+              <code>cat survey.csv</code> → <code>head -n 2 survey.csv</code>
+            </li>
+            <li>
+              <code>grep -i treatment survey.csv</code> — only the treatment
+              group
+            </li>
+            <li>
+              <code>cd ~</code> → <code>find Documents -name "*.md"</code>
+            </li>
+            <li>
+              <code>mkdir -p Documents/School/PSYC330/readings</code> →
+              <code>tree Documents/School</code>
+            </li>
+            <li>
+              <code>cd ~/Documents/Code/portfolio</code> →
+              <code>git status</code> → <code>git add index.html</code> →
+              <code>git commit -m "Update"</code> → <code>git push</code>
+            </li>
+          </ol>
+        </section>
+
+        <section id="b-files" data-t="Files & folders">
+          <div class="sec-h">
+            <span class="no">§3</span>
+            <h2>Files &amp; folders</h2>
+            <label><input type="checkbox" class="rd" />done</label>
+          </div>
+          <div class="cols">
+            <div class="box">
+              <h4>Locate</h4>
+              <table>
+                <tr>
+                  <td><code>pwd</code></td>
+                  <td>where am I</td>
+                </tr>
+                <tr>
+                  <td><code>ls -lah</code></td>
+                  <td>list all, sizes readable</td>
+                </tr>
+                <tr>
+                  <td><code>ls -lt</code></td>
+                  <td>newest first</td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>cd path</code> / <code>cd ..</code> /
+                    <code>cd -</code> / <code>cd</code>
+                  </td>
+                  <td>go / up / back / home</td>
+                </tr>
+                <tr>
+                  <td><code>pushd dir</code> · <code>popd</code></td>
+                  <td>go and come back later</td>
+                </tr>
+                <tr>
+                  <td><code>open .</code></td>
+                  <td>Finder here</td>
+                </tr>
+              </table>
+            </div>
+            <div class="box">
+              <h4>Create · copy · move</h4>
+              <table>
+                <tr>
+                  <td><code>mkdir -p a/b</code></td>
+                  <td>nested folders</td>
+                </tr>
+                <tr>
+                  <td><code>touch f.txt</code></td>
+                  <td>empty file</td>
+                </tr>
+                <tr>
+                  <td><code>cp a b</code> · <code>cp -R dir copy</code></td>
+                  <td>copy file / folder</td>
+                </tr>
+                <tr>
+                  <td><code>mv a b</code></td>
+                  <td>move or rename</td>
+                </tr>
+                <tr>
+                  <td><code>ln -s target name</code></td>
+                  <td>symbolic link</td>
+                </tr>
+                <tr>
+                  <td><code>rm f</code> · <code>rm -r dir</code></td>
+                  <td>delete (forever)</td>
+                </tr>
+              </table>
+            </div>
+            <div class="box">
+              <h4>Inspect</h4>
+              <table>
+                <tr>
+                  <td><code>cat</code> · <code>less</code></td>
+                  <td>print / page through</td>
+                </tr>
+                <tr>
+                  <td><code>head -n 5</code> · <code>tail -n 5</code></td>
+                  <td>top / bottom</td>
+                </tr>
+                <tr>
+                  <td><code>tail -f log</code></td>
+                  <td>live follow</td>
+                </tr>
+                <tr>
+                  <td><code>wc -lwc f</code></td>
+                  <td>lines, words, chars</td>
+                </tr>
+                <tr>
+                  <td><code>file x</code></td>
+                  <td>what kind of file is it?</td>
+                </tr>
+                <tr>
+                  <td><code>du -sh dir</code> · <code>df -h</code></td>
+                  <td>folder size / free space</td>
+                </tr>
+              </table>
+            </div>
+            <div class="box">
+              <h4>Find</h4>
+              <table>
+                <tr>
+                  <td><code>find . -name "*.pdf"</code></td>
+                  <td>by name</td>
+                </tr>
+                <tr>
+                  <td><code>find . -type d -name "PSYC*"</code></td>
+                  <td>folders only</td>
+                </tr>
+                <tr>
+                  <td><code>find . -size +50M</code></td>
+                  <td>big files</td>
+                </tr>
+                <tr>
+                  <td><code>find . -mtime -2</code></td>
+                  <td>changed in 2 days</td>
+                </tr>
+                <tr>
+                  <td><code>grep -rn "word" .</code></td>
+                  <td>inside files</td>
+                </tr>
+                <tr>
+                  <td><code>mdfind "query"</code></td>
+                  <td>Spotlight index</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <h3 data-n="3.1">Wildcards &amp; expansion (bash 3.2)</h3>
+          <table>
+            <tr>
+              <th>Pattern</th>
+              <th>Matches</th>
+              <th>Example</th>
+            </tr>
+            <tr>
+              <td><code>*</code></td>
+              <td>anything</td>
+              <td><code>ls *.md</code></td>
+            </tr>
+            <tr>
+              <td><code>?</code></td>
+              <td>one character</td>
+              <td><code>ls hw?.R</code></td>
+            </tr>
+            <tr>
+              <td><code>[1-3]</code></td>
+              <td>one of a set/range</td>
+              <td><code>ls week[1-3].md</code></td>
+            </tr>
+            <tr>
+              <td><code>{a,b}</code></td>
+              <td>each alternative</td>
+              <td><code>mkdir {lectures,readings,exams}</code></td>
+            </tr>
+            <tr>
+              <td><code>{01..15}</code></td>
+              <td>sequence (zero-padding needs bash 4)</td>
+              <td><code>touch week{1..15}.md</code></td>
+            </tr>
+            <tr>
+              <td><code>**</code></td>
+              <td>recursive — bash 4+ with <code>shopt -s globstar</code></td>
+              <td><code>ls **/*.md</code></td>
+            </tr>
+            <tr>
+              <td><code>~</code></td>
+              <td>home folder</td>
+              <td><code>cd ~/Desktop</code></td>
+            </tr>
+          </table>
+          <div class="tip">
+            <b>QUOTING</b>Single quotes <code>'$HOME'</code> = literal text.
+            Double quotes <code>"$HOME"</code> = variables expand but spaces are
+            kept together. Always double-quote variables in scripts:
+            <code>"$file"</code>. Paths with spaces: <code>"My Notes"</code> or
+            <code>My\ Notes</code>.
+          </div>
+        </section>
+
+        <section id="b-keys" data-t="Readline keys">
+          <div class="sec-h">
+            <span class="no">§4</span>
+            <h2>Readline keys &amp; history</h2>
+            <label><input type="checkbox" class="rd" />done</label>
+          </div>
+          <div class="cols">
+            <div class="box">
+              <h4>Cursor &amp; editing</h4>
+              <table>
+                <tr>
+                  <td><kbd>⌃A</kbd> <kbd>⌃E</kbd></td>
+                  <td>start / end of line</td>
+                </tr>
+                <tr>
+                  <td><kbd>⌥B</kbd> <kbd>⌥F</kbd></td>
+                  <td>back / forward a word (enable Option-as-Meta)</td>
+                </tr>
+                <tr>
+                  <td><kbd>⌃U</kbd></td>
+                  <td>cut to start of line</td>
+                </tr>
+                <tr>
+                  <td><kbd>⌃K</kbd></td>
+                  <td>cut to end of line</td>
+                </tr>
+                <tr>
+                  <td><kbd>⌃W</kbd></td>
+                  <td>cut previous word</td>
+                </tr>
+                <tr>
+                  <td><kbd>⌃Y</kbd></td>
+                  <td>paste the cut text</td>
+                </tr>
+                <tr>
+                  <td><kbd>⌃T</kbd></td>
+                  <td>swap two characters (typo fix)</td>
+                </tr>
+                <tr>
+                  <td><kbd>⌃_</kbd></td>
+                  <td>undo</td>
+                </tr>
+                <tr>
+                  <td><kbd>⌃X</kbd><kbd>⌃E</kbd></td>
+                  <td>edit line in $EDITOR (VS Code)</td>
+                </tr>
+              </table>
+            </div>
+            <div class="box">
+              <h4>History</h4>
+              <table>
+                <tr>
+                  <td><kbd>⌃R</kbd></td>
+                  <td>
+                    reverse search; <kbd>⌃R</kbd> again = older;
+                    <kbd>⌃G</kbd> cancel
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>!!</code></td>
+                  <td>last command (<code>sudo !!</code>)</td>
+                </tr>
+                <tr>
+                  <td><code>!$</code></td>
+                  <td>last argument</td>
+                </tr>
+                <tr>
+                  <td><code>!*</code></td>
+                  <td>all previous arguments</td>
+                </tr>
+                <tr>
+                  <td><code>!grep</code></td>
+                  <td>last command starting with grep</td>
+                </tr>
+                <tr>
+                  <td><code>!42</code></td>
+                  <td>command #42 from <code>history</code></td>
+                </tr>
+                <tr>
+                  <td><code>^old^new</code></td>
+                  <td>rerun with replacement</td>
+                </tr>
+                <tr>
+                  <td><kbd>⌥.</kbd></td>
+                  <td>insert last argument (Meta-.)</td>
+                </tr>
+                <tr>
+                  <td><code>!!:p</code></td>
+                  <td>print without running</td>
+                </tr>
+              </table>
+            </div>
+            <div class="box">
+              <h4>Jobs &amp; control</h4>
+              <table>
+                <tr>
+                  <td><kbd>⌃C</kbd></td>
+                  <td>interrupt</td>
+                </tr>
+                <tr>
+                  <td><kbd>⌃Z</kbd></td>
+                  <td>suspend</td>
+                </tr>
+                <tr>
+                  <td><code>fg</code> · <code>bg</code> · <code>jobs</code></td>
+                  <td>resume / background / list</td>
+                </tr>
+                <tr>
+                  <td><code>cmd &amp;</code></td>
+                  <td>start in background</td>
+                </tr>
+                <tr>
+                  <td><code>kill %1</code></td>
+                  <td>kill job 1</td>
+                </tr>
+                <tr>
+                  <td><code>nohup cmd &amp;</code></td>
+                  <td>keeps running after you close Terminal</td>
+                </tr>
+                <tr>
+                  <td><kbd>⌃D</kbd></td>
+                  <td>exit shell</td>
+                </tr>
+                <tr>
+                  <td><kbd>⌃L</kbd> / <kbd>⌘K</kbd></td>
+                  <td>clear / clear + scrollback</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <h3 data-n="4.1">Better history (put in ~/.bash_profile)</h3>
+          <pre class="code">export HISTSIZE=10000 HISTFILESIZE=20000
+export HISTCONTROL=ignoreboth:erasedups   <span class="c"># skip dupes & lines starting with a space</span>
+export HISTTIMEFORMAT="%F %T  "            <span class="c"># timestamps in `history`</span>
+shopt -s histappend                        <span class="c"># don't overwrite history from other tabs</span>
+PROMPT_COMMAND="history -a; $PROMPT_COMMAND"
+bind '"\e[A": history-search-backward'     <span class="c"># type "git" then ↑ = only git commands</span>
+bind '"\e[B": history-search-forward'
+bind 'set completion-ignore-case on'
+bind 'set show-all-if-ambiguous on'</pre>
+          <p>
+            Those <code>bind</code> lines can also live in
+            <code>~/.inputrc</code> (without the <code>bind '…'</code> wrapper)
+            — that file configures Readline for every program that uses it.
+          </p>
+        </section>
+
+        <section id="b-pipes" data-t="Pipes & redirection">
+          <div class="sec-h">
+            <span class="no">§5</span>
+            <h2>Pipes &amp; redirection</h2>
+            <label><input type="checkbox" class="rd" />done</label>
+          </div>
+          <p>
+            Every program has three streams: <b>stdin (0)</b> in,
+            <b>stdout (1)</b> normal output, <b>stderr (2)</b> errors. Click an
+            operator to see where data flows.
+          </p>
+          <div class="chips" id="rops"></div>
+          <div class="streams">
+            <div class="sbox" id="s-in">
+              stdin (0)<br /><small id="s-in-t">keyboard</small>
+            </div>
+            <div class="prog" id="s-cmd">command</div>
+            <div>
+              <div class="sbox" id="s-out">
+                stdout (1) → <span id="s-out-t">screen</span>
+              </div>
+              <div class="sbox" id="s-err" style="margin-top: 8px">
+                stderr (2) → <span id="s-err-t">screen</span>
+              </div>
+            </div>
+          </div>
+          <p class="m" id="s-desc" style="font-size: 14px"></p>
+          <h3 data-n="5.1">Pipeline workbench</h3>
+          <p>
+            Build a pipeline over a real-ish dataset: 20 responses from a
+            pretend PSYC 210 survey
+            (<code>id,condition,major,score,sleep_hrs</code>). Add stages and
+            watch the output change.
+          </p>
+          <div class="chips" id="pstages"></div>
+          <div class="pipe" id="pipe"></div>
+          <div style="display: flex; gap: 8px; margin: 8px 0">
+            <button class="btn ghost" onclick="pipe=[];drawPipe()">clear</button
+            ><button
+              class="btn ghost"
+              onclick="pipe=[['cut -d, -f3'],['sort'],['uniq -c'],['sort -nr']].map(x=>x[0]);drawPipe()"
+            >
+              example: count majors</button
+            ><button
+              class="btn ghost"
+              onclick="pipe=['grep treatment','cut -d, -f4','sort -n','tail -n 3'];drawPipe()"
+            >
+              example: top treatment scores
+            </button>
+          </div>
+          <div class="result" id="pcmd"></div>
+          <pre class="code" id="pout" style="max-height: 300px"></pre>
+          <h3 data-n="5.2">Chaining</h3>
+          <table>
+            <tr>
+              <td><code>a ; b</code></td>
+              <td>run a, then b no matter what</td>
+            </tr>
+            <tr>
+              <td><code>a &amp;&amp; b</code></td>
+              <td>b only if a succeeded (exit code 0)</td>
+            </tr>
+            <tr>
+              <td><code>a || b</code></td>
+              <td>b only if a failed</td>
+            </tr>
+            <tr>
+              <td><code>$(cmd)</code></td>
+              <td>
+                substitute output: <code>echo "Today is $(date +%A)"</code>
+              </td>
+            </tr>
+            <tr>
+              <td><code>&lt;(cmd)</code></td>
+              <td>
+                process substitution: <code>diff &lt;(ls a) &lt;(ls b)</code>
+              </td>
+            </tr>
+            <tr>
+              <td><code>cmd &lt;&lt;EOF … EOF</code></td>
+              <td>here-document: feed multiple lines</td>
+            </tr>
+            <tr>
+              <td><code>cmd &lt;&lt;&lt; "text"</code></td>
+              <td>here-string</td>
+            </tr>
+            <tr>
+              <td><code>echo $?</code></td>
+              <td>exit code of last command (0 = success)</td>
+            </tr>
+          </table>
+        </section>
+
+        <section id="b-text" data-t="Text tools">
+          <div class="sec-h">
+            <span class="no">§6</span>
+            <h2>The text-processing kit</h2>
+            <label><input type="checkbox" class="rd" />done</label>
+          </div>
+          <p>
+            Unix tools are small and do one thing well. Combined with pipes,
+            they're a mini data-analysis lab — useful for CSV exports from
+            Qualtrics or SPSS.
+          </p>
+          <div class="tabs" id="ttabs"></div>
+          <div id="tbody"></div>
+          <div class="warn">
+            <b>MAC vs LINUX</b>macOS uses BSD versions of <code>sed</code>,
+            <code>grep</code>, <code>date</code>, etc. Biggest gotcha: in-place
+            editing is <code>sed -i '' 's/a/b/' file</code> on Mac (note the
+            empty <code>''</code>) vs <code>sed -i 's/a/b/' file</code> on
+            Linux. Want Linux behavior?
+            <code>brew install gnu-sed coreutils grep</code> gives you
+            <code>gsed</code>, <code>gdate</code>, <code>ggrep</code>.
+          </div>
+        </section>
+
+        <section id="b-perm" data-t="Permissions">
+          <div class="sec-h">
+            <span class="no">§7</span>
+            <h2>Permissions &amp; chmod</h2>
+            <label><input type="checkbox" class="rd" />done</label>
+          </div>
+          <div class="two">
+            <div>
+              <p>
+                Every file has read (r=4), write (w=2), execute (x=1) bits for
+                the <b>user</b> (owner), <b>group</b>, and <b>others</b>. Tick
+                boxes or type an octal number.
+              </p>
+              <div class="perm" id="perm"></div>
+              <div
+                style="
+                  display: flex;
+                  gap: 24px;
+                  align-items: center;
+                  margin: 14px 0;
+                  flex-wrap: wrap;
+                "
+              >
+                <div class="big" id="poct">644</div>
+                <div class="big" id="psym" style="font-size: 28px">
+                  -rw-r--r--
+                </div>
+                <div style="width: 120px">
+                  <input type="text" id="pin" value="644" aria-label="octal" />
+                </div>
+              </div>
+              <div class="result" id="pcmd2"></div>
+            </div>
+            <div class="margin">
+              <b>COMMON</b><code>755</code> scripts &amp; folders<br /><code
+                >644</code
+              >
+              normal files<br /><code>600</code> private (SSH keys)<br /><code
+                >700</code
+              >
+              private folder (<code>~/.ssh</code>)<br /><code>+x</code> make
+              runnable<br /><br /><b>SYMBOLIC</b><code>chmod u+x f</code> add
+              exec for you<br /><code>chmod go-w f</code> remove write for
+              group/others<br /><code>chmod -R 755 dir</code> recursive
+            </div>
+          </div>
+        </section>
+
+        <section id="b-prompt" data-t="PS1 builder">
+          <div class="sec-h">
+            <span class="no">§8</span>
+            <h2>PS1: design your prompt</h2>
+            <label><input type="checkbox" class="rd" />done</label>
+          </div>
+          <p>
+            bash's prompt is the <code>PS1</code> variable. Backslash codes
+            insert info; <code>\[\e[…m\]</code> wraps colors (the
+            <code>\[ \]</code> stop line-wrapping bugs).
+          </p>
+          <div class="chips" id="ps1parts"></div>
+          <div class="form">
+            <label>User/host color<select id="ps1c1"></select></label
+            ><label>Path color<select id="ps1c2"></select></label
+            ><label
+              >Path style<select id="ps1p">
+                <option value="\W">\W current folder</option>
+                <option value="\w">\w full path</option>
+              </select></label
+            ><label
+              >Symbol<select id="ps1s">
+                <option value="\$">\$</option>
+                <option value="❯">❯</option>
+                <option value="→">→</option>
+                <option value="»">»</option>
+              </select></label
+            >
+          </div>
+          <div class="result" id="ps1prev" style="color: #e9e3cf"></div>
+          <pre class="code" id="ps1code"></pre>
+          <table>
+            <tr>
+              <th>Code</th>
+              <th>Inserts</th>
+              <th>Code</th>
+              <th>Inserts</th>
+            </tr>
+            <tr>
+              <td><code>\u</code></td>
+              <td>username</td>
+              <td><code>\h</code></td>
+              <td>hostname (short)</td>
+            </tr>
+            <tr>
+              <td><code>\w</code></td>
+              <td>full path (~)</td>
+              <td><code>\W</code></td>
+              <td>current folder</td>
+            </tr>
+            <tr>
+              <td><code>\t</code> <code>\A</code></td>
+              <td>time 24h with sec / HH:MM</td>
+              <td><code>\d</code></td>
+              <td>date "Sun Nov 15"</td>
+            </tr>
+            <tr>
+              <td><code>\$</code></td>
+              <td>$ or # for root</td>
+              <td><code>\n</code></td>
+              <td>newline</td>
+            </tr>
+            <tr>
+              <td><code>\!</code></td>
+              <td>history number</td>
+              <td><code>\j</code></td>
+              <td>jobs running</td>
+            </tr>
+          </table>
+        </section>
+
+        <section id="b-config" data-t="Startup files">
+          <div class="sec-h">
+            <span class="no">§9</span>
+            <h2>Startup files</h2>
+            <label><input type="checkbox" class="rd" />done</label>
+          </div>
+          <div class="two">
+            <div>
+              <p>
+                bash reads different files depending on the kind of shell. On
+                the Mac, <b>Terminal and VS Code open login shells</b>, so
+                <code>~/.bash_profile</code> is the one that matters. You
+                already have one.
+              </p>
+              <table>
+                <tr>
+                  <th>Shell type</th>
+                  <th>Reads</th>
+                </tr>
+                <tr>
+                  <td>Login (new Terminal window/tab, VS Code)</td>
+                  <td>
+                    <code>/etc/profile</code> → first found of
+                    <code>~/.bash_profile</code>, <code>~/.bash_login</code>,
+                    <code>~/.profile</code>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Interactive non-login (typing <code>bash</code>)</td>
+                  <td><code>~/.bashrc</code></td>
+                </tr>
+                <tr>
+                  <td>Script (<code>./x.sh</code>)</td>
+                  <td>nothing (unless <code>$BASH_ENV</code> is set)</td>
+                </tr>
+                <tr>
+                  <td>Logging out</td>
+                  <td><code>~/.bash_logout</code></td>
+                </tr>
+              </table>
+              <p>
+                <b>Best practice:</b> keep settings in
+                <code>~/.bashrc</code> and make
+                <code>~/.bash_profile</code> load it, so every kind of shell
+                gets the same setup:
+              </p>
+              <pre class="code"><span class="c"># ~/.bash_profile</span>
+eval "$(/opt/homebrew/bin/brew shellenv)"
+[ -f ~/.bashrc ] &amp;&amp; source ~/.bashrc</pre>
+            </div>
+            <div class="margin">
+              <b>EDIT &amp; RELOAD</b><code>code ~/.bash_profile</code
+              ><br /><code>source ~/.bash_profile</code><br /><br /><b
+                >BACK UP FIRST</b
+              ><code>cp ~/.bash_profile ~/.bash_profile.bak</code><br /><br /><b
+                >BROKE IT?</b
+              ><code>bash --noprofile --norc</code> starts a clean shell so you
+              can fix the file.
+            </div>
+          </div>
+          <h3 data-n="9.1">~/.bash_profile generator</h3>
+          <div
+            class="form"
+            id="bpopts"
+            style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))"
+          ></div>
+          <label class="m" style="font-size: 12px"
+            >ALIASES (name=command, one per line)</label
+          >
+          <textarea id="balias" rows="7">
+school=cd ~/Documents/School
+code-projects=cd ~/Documents/Code
+ll=ls -lahG
+gs=git status
+gl=git log --oneline --graph --decorate -15
+vault=open -a Obsidian
+reload=source ~/.bash_profile</textarea
+          >
+          <div style="display: flex; gap: 8px; margin: 10px 0">
+            <button class="btn" onclick="buildBP()">Generate</button
+            ><button
+              class="btn ghost"
+              onclick="dl('bash_profile.txt',document.getElementById('bpout').innerText)"
+            >
+              Download
+            </button>
+          </div>
+          <pre class="code" id="bpout"></pre>
+        </section>
+
+        <section id="b-script" data-t="Scripting">
+          <div class="sec-h">
+            <span class="no">§10</span>
+            <h2>Scripting</h2>
+            <label><input type="checkbox" class="rd" />done</label>
+          </div>
+          <div class="cols">
+            <div class="box">
+              <h4>Skeleton</h4>
+              <pre class="code">#!/usr/bin/env bash
+set -euo pipefail     <span class="c"># stop on errors, unset vars, pipe fails</span>
+name="${1:-world}"     <span class="c"># first arg, default "world"</span>
+echo "Hello, $name"</pre>
+              <p>
+                Run: <code>chmod +x hello.sh &amp;&amp; ./hello.sh Kayla</code>
+              </p>
+            </div>
+            <div class="box">
+              <h4>Variables &amp; args</h4>
+              <table>
+                <tr>
+                  <td><code>$0</code></td>
+                  <td>script name</td>
+                </tr>
+                <tr>
+                  <td><code>$1 $2…</code></td>
+                  <td>arguments</td>
+                </tr>
+                <tr>
+                  <td><code>"$@"</code></td>
+                  <td>all args, safely quoted</td>
+                </tr>
+                <tr>
+                  <td><code>$#</code></td>
+                  <td>number of args</td>
+                </tr>
+                <tr>
+                  <td><code>$?</code></td>
+                  <td>last exit code</td>
+                </tr>
+                <tr>
+                  <td><code>$$</code></td>
+                  <td>this process ID</td>
+                </tr>
+                <tr>
+                  <td><code>local x=1</code></td>
+                  <td>variable inside a function</td>
+                </tr>
+                <tr>
+                  <td><code>readonly PI=3.14</code></td>
+                  <td>constant</td>
+                </tr>
+                <tr>
+                  <td><code>export X=1</code></td>
+                  <td>pass to child programs</td>
+                </tr>
+              </table>
+            </div>
+            <div class="box">
+              <h4>Conditionals</h4>
+              <pre class="code">
+if [[ -f "$file" ]]; then
+  echo "exists"
+elif [[ -z "$file" ]]; then
+  echo "empty name"
+else
+  echo "missing"
+fi
+
+case "$ext" in
+  md|txt) echo "text" ;;
+  pdf)    open "$f" ;;
+  *)      echo "unknown" ;;
+esac</pre
+              >
+            </div>
+            <div class="box">
+              <h4>Loops</h4>
+              <pre class="code">
+for f in *.md; do
+  echo "$f has $(wc -w &lt; "$f") words"
+done
+
+for ((i=1; i&lt;=5; i++)); do echo "$i"; done
+
+while IFS=, read -r id cond score; do
+  echo "$id → $score"
+done &lt; survey.csv</pre
+              >
+            </div>
+            <div class="box">
+              <h4>Functions</h4>
+              <pre class="code">
+greet() {
+  local who="$1"
+  echo "Hi $who"
+  return 0
+}
+greet "Kayla"
+result=$(greet "TA")</pre
+              >
+            </div>
+            <div class="box">
+              <h4>Arrays (index from 0)</h4>
+              <pre class="code">courses=(PSYC101 PSYC210 STAT200)
+echo "${courses[0]}"      <span class="c"># PSYC101</span>
+echo "${#courses[@]}"     <span class="c"># 3</span>
+courses+=("BIO150")
+for c in "${courses[@]}"; do echo "$c"; done
+<span class="c"># bash 4+: declare -A grades=([exam1]=91)</span></pre>
+            </div>
+            <div class="box">
+              <h4>Math</h4>
+              <pre
+                class="code"
+              >echo $(( 7 * 6 ))         <span class="c"># 42, integers only</span>
+((count++))
+avg=$(echo "scale=2; 255/3" | bc)   <span class="c"># 85.00</span></pre>
+            </div>
+            <div class="box">
+              <h4>Input, output, traps</h4>
+              <pre class="code">
+read -rp "Course code: " course
+read -rsp "Password: " pw; echo
+printf "%-10s %5.1f\n" "$name" "$score"
+trap 'echo "cleaning up"; rm -f "$tmp"' EXIT
+tmp=$(mktemp)</pre
+              >
+            </div>
+          </div>
+          <h3 data-n="10.1">Test operator lookup</h3>
+          <select id="topsel" aria-label="test operator"></select>
+          <div
+            class="result"
+            id="topout"
+            style="color: #e9e3cf; font-weight: 400"
+          ></div>
+          <h3 data-n="10.2">Parameter expansion lab</h3>
+          <p>
+            Change the variable and operation; the result is computed live (bash
+            rules).
+          </p>
+          <div class="form">
+            <label
+              >file=<input
+                type="text"
+                id="pevar"
+                value="Documents/School/PSYC210/lab-report.final.docx" /></label
+            ><label>Operation<select id="peop"></select></label
+            ><label
+              >Pattern / arg<input type="text" id="pearg" value="*/" /></label
+            ><label>Replacement<input type="text" id="perep" value="" /></label>
+          </div>
+          <div class="result" id="peout"></div>
+          <p class="m" id="pedesc" style="font-size: 14px"></p>
+          <h3 data-n="10.3">Script generator</h3>
+          <div class="form">
+            <label
+              >Script name<input
+                type="text"
+                id="sgname"
+                value="organize-downloads" /></label
+            ><label
+              >Description<input
+                type="text"
+                id="sgdesc"
+                value="Sort Downloads into course folders" /></label
+            ><label
+              >Flags (letters)<input
+                type="text"
+                id="sgflags"
+                value="nv"
+                title="n = dry run, v = verbose"
+            /></label>
+          </div>
+          <div class="chips" id="sgopts"></div>
+          <pre class="code" id="sgout"></pre>
+          <div style="display: flex; gap: 8px">
+            <button
+              class="btn"
+              onclick="dl(document.getElementById('sgname').value+'.sh',document.getElementById('sgout').innerText)"
+            >
+              Download .sh
+            </button>
+          </div>
+          <div class="tip">
+            <b>LINT YOUR SCRIPTS</b><code>brew install shellcheck</code>, then
+            <code>shellcheck myscript.sh</code> — or install the ShellCheck
+            extension in VS Code for red squiggles as you type.
+          </div>
+        </section>
+
+        <section id="b-five" data-t="Bash 5 upgrade">
+          <div class="sec-h">
+            <span class="no">§11</span>
+            <h2>Upgrading to bash 5</h2>
+            <label><input type="checkbox" class="rd" />done</label>
+          </div>
+          <pre class="code">brew install bash bash-completion@2
+which -a bash                 <span class="c"># /opt/homebrew/bin/bash should be first</span>
+/opt/homebrew/bin/bash --version
+echo /opt/homebrew/bin/bash | sudo tee -a /etc/shells
+chsh -s /opt/homebrew/bin/bash
+<span class="c"># then in ~/.bash_profile:</span>
+[[ -r "/opt/homebrew/etc/profile.d/bash_completion.sh" ]] &amp;&amp; . "/opt/homebrew/etc/profile.d/bash_completion.sh"</pre>
+          <table>
+            <tr>
+              <th>Feature</th>
+              <th>3.2 (yours)</th>
+              <th>5.x</th>
+            </tr>
+            <tr>
+              <td>Associative arrays <code>declare -A</code></td>
+              <td>✗</td>
+              <td>✓</td>
+            </tr>
+            <tr>
+              <td>Case change <code>${v^^}</code> <code>${v,,}</code></td>
+              <td>✗ (use <code>tr</code>)</td>
+              <td>✓</td>
+            </tr>
+            <tr>
+              <td>Recursive <code>**</code> (globstar)</td>
+              <td>✗</td>
+              <td>✓ <code>shopt -s globstar</code></td>
+            </tr>
+            <tr>
+              <td><code>mapfile</code> / <code>readarray</code></td>
+              <td>✗</td>
+              <td>✓</td>
+            </tr>
+            <tr>
+              <td><code>{01..10}</code> zero-padded</td>
+              <td>✗</td>
+              <td>✓</td>
+            </tr>
+            <tr>
+              <td><code>&amp;&gt;&gt;</code> append both streams</td>
+              <td>✗</td>
+              <td>✓</td>
+            </tr>
+            <tr>
+              <td>Negative array index <code>${a[-1]}</code></td>
+              <td>✗</td>
+              <td>✓</td>
+            </tr>
+            <tr>
+              <td><code>autocd</code>, <code>cdspell</code> conveniences</td>
+              <td>partial</td>
+              <td>✓</td>
+            </tr>
+            <tr>
+              <td><code>$EPOCHSECONDS</code>, <code>wait -n</code></td>
+              <td>✗</td>
+              <td>✓</td>
+            </tr>
+          </table>
+          <div class="tip">
+            <b>SCRIPT PORTABILITY</b>Start scripts with
+            <code>#!/usr/bin/env bash</code> so they use whichever bash is first
+            on PATH (bash 5 after upgrading). Scripts starting
+            <code>#!/bin/bash</code> always use Apple's 3.2.
+          </div>
+        </section>
+
+        <section id="b-git" data-t="Git & GitHub">
+          <div class="sec-h">
+            <span class="no">§12</span>
+            <h2>Git &amp; GitHub from bash</h2>
+            <label><input type="checkbox" class="rd" />done</label>
+          </div>
+          <p>
+            On your Mac: git 2.54 (Apple), GitHub CLI
+            <code>gh</code> (Homebrew), and your git user name is already
+            configured. No SSH key yet, so use
+            <code>gh auth login</code> (HTTPS) or create one below.
+          </p>
+          <h3 data-n="12.1">Pick a task</h3>
+          <div class="tabs" id="gtabs"></div>
+          <div id="gbody"></div>
+          <h3 data-n="12.2">Git branch + completion in a bash prompt</h3>
+          <p>
+            Apple's Command Line Tools include git's own prompt and completion
+            scripts:
+          </p>
+          <pre class="code"><span class="c"># ~/.bash_profile</span>
+GIT_CT=/Library/Developer/CommandLineTools/usr/share/git-core
+[ -f "$GIT_CT/git-completion.bash" ] &amp;&amp; source "$GIT_CT/git-completion.bash"
+[ -f "$GIT_CT/git-prompt.sh" ]       &amp;&amp; source "$GIT_CT/git-prompt.sh"
+export GIT_PS1_SHOWDIRTYSTATE=1      <span class="c"># * unstaged, + staged</span>
+export GIT_PS1_SHOWUNTRACKEDFILES=1  <span class="c"># % untracked</span>
+export GIT_PS1_SHOWUPSTREAM="auto"   <span class="c"># &lt; behind, &gt; ahead</span>
+PS1='\[\e[35m\]\u\[\e[0m\] \[\e[36m\]\W\[\e[33m\]$(__git_ps1 " (%s)")\[\e[0m\] \$ '</pre>
+          <p>
+            Result: <code>kayla portfolio (main *) $</code>. If those files
+            aren't there, run <code>xcode-select --install</code>, or check
+            <code>ls "$(xcode-select -p)/usr/share/git-core"</code>.
+          </p>
+          <h3 data-n="12.3">Git aliases that save typing</h3>
+          <pre class="code">git config --global alias.st "status -sb"
+git config --global alias.co switch
+git config --global alias.br "branch -vv"
+git config --global alias.last "log -1 HEAD --stat"
+git config --global alias.lg "log --oneline --graph --decorate --all -20"
+git config --global alias.undo "reset --soft HEAD~1"
+git config --global alias.amend "commit --amend --no-edit"
+<span class="c"># now: git st, git lg, git undo …</span></pre>
+          <h3 data-n="12.4">Commit message cheat sheet</h3>
+          <table>
+            <tr>
+              <th>Good</th>
+              <th>Not great</th>
+            </tr>
+            <tr>
+              <td><code>Add contact form to portfolio</code></td>
+              <td><code>stuff</code></td>
+            </tr>
+            <tr>
+              <td><code>Fix t-test using wrong column</code></td>
+              <td><code>fixed it</code></td>
+            </tr>
+            <tr>
+              <td><code>Refactor nav into its own component</code></td>
+              <td><code>asdfgh</code></td>
+            </tr>
+          </table>
+          <p>
+            Imperative mood ("Add", not "Added"), under ~60 characters, one
+            logical change per commit.
+          </p>
+        </section>
+
+        <section id="b-vscode" data-t="VS Code">
+          <div class="sec-h">
+            <span class="no">§13</span>
+            <h2>VS Code &amp; the terminal</h2>
+            <label><input type="checkbox" class="rd" />done</label>
+          </div>
+          <div class="cols">
+            <div class="box">
+              <h4>Launch from bash</h4>
+              <table>
+                <tr>
+                  <td><code>code .</code></td>
+                  <td>open this folder</td>
+                </tr>
+                <tr>
+                  <td><code>code file.py</code></td>
+                  <td>open file</td>
+                </tr>
+                <tr>
+                  <td><code>code -n</code> / <code>-r</code></td>
+                  <td>new / reuse window</td>
+                </tr>
+                <tr>
+                  <td><code>code -g f.js:42:5</code></td>
+                  <td>line 42, column 5</td>
+                </tr>
+                <tr>
+                  <td><code>code --diff a b</code></td>
+                  <td>compare files</td>
+                </tr>
+                <tr>
+                  <td><code>code --wait f</code></td>
+                  <td>block until you close the tab</td>
+                </tr>
+                <tr>
+                  <td><code>ls | code -</code></td>
+                  <td>pipe output into a new tab</td>
+                </tr>
+                <tr>
+                  <td><code>code --list-extensions &gt; ext.txt</code></td>
+                  <td>back up your extensions</td>
+                </tr>
+              </table>
+            </div>
+            <div class="box">
+              <h4>Terminal panel keys</h4>
+              <table>
+                <tr>
+                  <td><kbd>⌃`</kbd></td>
+                  <td>toggle terminal</td>
+                </tr>
+                <tr>
+                  <td><kbd>⌃⇧`</kbd></td>
+                  <td>new terminal</td>
+                </tr>
+                <tr>
+                  <td><kbd>⌘\</kbd></td>
+                  <td>split terminal</td>
+                </tr>
+                <tr>
+                  <td><kbd>⌘K</kbd></td>
+                  <td>clear</td>
+                </tr>
+                <tr>
+                  <td><kbd>⌘↑</kbd> <kbd>⌘↓</kbd></td>
+                  <td>jump between commands</td>
+                </tr>
+                <tr>
+                  <td><kbd>⌘</kbd>+click</td>
+                  <td>open path/URL in output</td>
+                </tr>
+                <tr>
+                  <td><kbd>⌃⇧G</kbd></td>
+                  <td>Source Control panel</td>
+                </tr>
+                <tr>
+                  <td><kbd>⌘P</kbd> · <kbd>⌘⇧P</kbd></td>
+                  <td>go to file · Command Palette</td>
+                </tr>
+              </table>
+            </div>
+            <div class="box">
+              <h4>settings.json for bash</h4>
+              <pre class="code">
+{
+  "terminal.integrated.defaultProfile.osx": "bash",
+  "terminal.integrated.profiles.osx": {
+    "bash": { "path": "/bin/bash", "args": ["-l"] },
+    "bash 5": { "path": "/opt/homebrew/bin/bash", "args": ["-l"] }
+  },
+  "terminal.integrated.shellIntegration.enabled": true,
+  "terminal.integrated.scrollback": 10000
+}</pre
+              >
+              <p>
+                Open with <kbd>⌘⇧P</kbd> → "Preferences: Open User Settings
+                (JSON)".
+              </p>
+            </div>
+            <div class="box">
+              <h4>Make VS Code your editor everywhere</h4>
+              <pre class="code">
+# ~/.bash_profile
+export EDITOR="code --wait"
+export VISUAL="$EDITOR"
+# git commits, rebase, crontab -e, ⌃X⌃E → VS Code
+git config --global core.editor "code --wait"</pre
+              >
+            </div>
+          </div>
+          <h3 data-n="13.1">Tasks: run a script with ⌘⇧B</h3>
+          <pre class="code"><span class="c">// .vscode/tasks.json</span>
+{
+  "version": "2.0.0",
+  "tasks": [{
+    "label": "run stats homework",
+    "type": "shell",
+    "command": "Rscript hw3.R",
+    "group": { "kind": "build", "isDefault": true }
+  }]
+}</pre>
+        </section>
+
+        <section id="b-auto" data-t="Automation">
+          <div class="sec-h">
+            <span class="no">§14</span>
+            <h2>Automation: cron &amp; friends</h2>
+            <label><input type="checkbox" class="rd" />done</label>
+          </div>
+          <p>
+            cron runs commands on a schedule. On a Mac it only runs while the
+            computer is awake (Apple's <code>launchd</code> is the heavier-duty
+            alternative). Edit your schedule with <code>crontab -e</code>; list
+            it with <code>crontab -l</code>. Terminal may need Full Disk Access
+            for cron jobs that touch Documents.
+          </p>
+          <div class="form">
+            <label>Minute<input type="text" id="cm" value="0" /></label
+            ><label>Hour<input type="text" id="ch" value="21" /></label
+            ><label>Day of month<input type="text" id="cdm" value="*" /></label
+            ><label>Month<input type="text" id="cmo" value="*" /></label
+            ><label>Day of week<input type="text" id="cdw" value="0" /></label>
+          </div>
+          <div class="chips" id="cpre"></div>
+          <label class="m" style="font-size: 12px">COMMAND</label
+          ><input
+            type="text"
+            id="ccmd"
+            value="zip -rq ~/Desktop/vault-$(date +\%F).zip ~/Documents/MyVault"
+          />
+          <div class="result" id="cout" style="margin-top: 10px"></div>
+          <p
+            class="m"
+            id="chuman"
+            style="font-size: 15px; color: var(--orange)"
+          ></p>
+          <div class="tip">
+            <b>IN CRON, % IS SPECIAL</b>Escape it as <code>\%</code> (like in
+            <code>date +\%F</code>). Use full paths
+            (<code>/opt/homebrew/bin/…</code>) since cron has a tiny PATH. Log
+            output: append <code>&gt;&gt; ~/cron.log 2&gt;&amp;1</code>.
+          </div>
+        </section>
+
+        <section id="b-recipes" data-t="Student recipes">
+          <div class="sec-h">
+            <span class="no">§15</span>
+            <h2>Field recipes</h2>
+            <label><input type="checkbox" class="rd" />done</label>
+          </div>
+          <div class="chips" id="rch"></div>
+          <div id="rlist"></div>
+        </section>
+
+        <section id="b-cheat" data-t="Reference card">
+          <div class="sec-h">
+            <span class="no">§16</span>
+            <h2>Quick-reference card</h2>
+            <label><input type="checkbox" class="rd" />done</label>
+          </div>
+          <input
+            type="text"
+            id="cf"
+            placeholder="filter: e.g. 'git', 'delete', 'csv'"
+            aria-label="filter"
+          />
+          <div class="chips" id="cc"></div>
+          <table id="ct">
+            <thead>
+              <tr>
+                <th>Command</th>
+                <th>Function</th>
+                <th>Class</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+
+        <section id="b-fault" data-t="Fault finding">
+          <div class="sec-h">
+            <span class="no">§17</span>
+            <h2>Fault-finding</h2>
+            <label><input type="checkbox" class="rd" />done</label>
+          </div>
+          <div id="faults"></div>
+        </section>
+
+        <section id="b-quiz" data-t="Certification quiz">
+          <div class="sec-h">
+            <span class="no">§18</span>
+            <h2>Certification quiz</h2>
+            <label><input type="checkbox" class="rd" />done</label>
+          </div>
+          <p>Predict the output. 15 questions, shuffled each time.</p>
+          <div class="q" id="quiz"></div>
+        </section>
+        <footer>
+          KR-BASH-01 · Built for Kayla's MacBook Air (M4), macOS 27.2.1 ·
+          References:
+          <a href="https://www.gnu.org/software/bash/manual/" target="_blank"
+            >GNU Bash Manual</a
+          >
+          · <a href="https://git-scm.com/docs" target="_blank">Git docs</a> ·
+          <a href="https://cli.github.com/manual/" target="_blank"
+            >GitHub CLI manual</a
+          >
+          ·
+          <a
+            href="https://code.visualstudio.com/docs/terminal/basics"
+            target="_blank"
+            >VS Code terminal</a
+          >
+          · <a href="https://www.shellcheck.net" target="_blank">ShellCheck</a>.
+          Checkmarks are saved in this browser.
+        </footer>
+      </div>
+    </div>
+    <div
+      class="modal"
+      id="finder"
+      onclick="if(event.target===this)closeFinder()"
+    >
+      <div class="bx">
+        <input
+          type="text"
+          id="fin"
+          placeholder="Describe the task… 'count words', 'undo commit', 'rename'"
+          aria-label="search"
+        />
+        <div class="res" id="fres"></div>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script src="guideBash.js"></script>
+  </body>
+</html>
